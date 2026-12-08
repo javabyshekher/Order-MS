@@ -41,7 +41,7 @@ public class OrderService {
     @Autowired
     private ProductService productService;
 
-//    private KafkaTemplate<String, OrderDto> kafkaTemplate;
+    private KafkaTemplate<String, OrderDto> kafkaTemplate;
 
     public PurchaseOrderResponseDto createOrder(PurchaseOrderRequestDto orderReqDto) throws Exception {
 
@@ -85,7 +85,6 @@ public class OrderService {
             itemsRepo.save(itemEntity);
         }
 
-//        kafkaTemplate.send("MY_MART_ORDER_TOPIC", OrderMapper.toDto(orderEntity));
 
         // final Response
 
@@ -110,7 +109,7 @@ public class OrderService {
 
             OrderDto updatedOrderDto = OrderMapper.toDto(updatedOrder);
 
-//            kafkaTemplate.send("MY_MART_ORDER_TOPIC", updatedOrderDto);
+            kafkaTemplate.send("ORDERS_TOPIC", updatedOrderDto);
 
             return updatedOrderDto;
         }

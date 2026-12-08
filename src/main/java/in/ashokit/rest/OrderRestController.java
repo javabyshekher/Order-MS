@@ -22,6 +22,9 @@ import java.util.List;
 public class OrderRestController {
 
     @Autowired
+    private RestTemplate restTemplate;
+
+    @Autowired
     private OrderService orderService;
 
     @PostMapping("/create")
@@ -50,7 +53,7 @@ public class OrderRestController {
 
         // calling Notifications Microservice
         ParameterizedTypeReference<ApiResponse<String>> typeReference = new ParameterizedTypeReference<ApiResponse<String>>() {};
-        ResponseEntity<ApiResponse<String>> re = new RestTemplate().exchange("http://localhost:7075/api/notification/order-confirmation/"+orderId, HttpMethod.POST, null, typeReference);
+        ResponseEntity<ApiResponse<String>> re = restTemplate.exchange("http://NOTIFICATIONS-API/api/notification/order-confirmation/"+orderId, HttpMethod.POST, null, typeReference);
         String msg = re.getBody().getMessage();
 
         ApiResponse<OrderDto> response = new ApiResponse<>();
@@ -75,7 +78,7 @@ public class OrderRestController {
 
         // calling Notifications Microservice
         ParameterizedTypeReference<ApiResponse<String>> typeReference = new ParameterizedTypeReference<ApiResponse<String>>() {};
-        ResponseEntity<ApiResponse<String>> re = new RestTemplate().exchange("http://localhost:7075/api/notification/cancel-order-notification/"+orderId, HttpMethod.POST, null, typeReference);
+        ResponseEntity<ApiResponse<String>> re = restTemplate.exchange("http://NOTIFICATIONS-API/api/notification/cancel-order-notification/"+orderId, HttpMethod.POST, null, typeReference);
         String msg = re.getBody().getMessage();
 
         ApiResponse<OrderDto> response = new ApiResponse<>();

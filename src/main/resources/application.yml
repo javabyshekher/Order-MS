@@ -3,9 +3,15 @@ server:
 
 spring:
   application:
-    name: Order-MS
+    name: order-api
   config:
     import: configserver:http://localhost:1111
+  kafka:
+    bootstrap-servers:
+      - localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 #  datasource:
 #    driver-class-name: com.mysql.cj.jdbc.Driver
 #    url: jdbc:mysql://localhost:3306/ecom
@@ -21,3 +27,4 @@ razorpay:
   key:
     id: rzp_test_T89FBUpGjjuOYa
     secret: 2npH3MdRHXaJHcThy9vEmIxy
+
